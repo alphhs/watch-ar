@@ -1,5 +1,5 @@
 {
-  "name": "wrist-ar",
+  "name": "watch-ar",
   "version": "0.1.0",
   "private": true,
   "description": "Put a 3D watch on a wrist, live, in the browser",

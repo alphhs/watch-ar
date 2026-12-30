@@ -1,8 +1,8 @@
-# wrist-ar
+# watch-ar
 
 Put a 3D watch on a wrist, live, in the browser. No app, no server: the camera picture never leaves the device.
 
-`wrist-ar` is a working name.
+![The demo page with a plain green watch](docs/demo.jpg)
 
 ## Try it
 
