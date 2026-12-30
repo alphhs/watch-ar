@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>wrist-ar</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>wrist-ar: see a watch on your wrist</title>
 <style>
 *{box-sizing:border-box}body{margin:0;height:100dvh;overflow:hidden;background:#14201f;color:#f4f1e6;font:16px/1.45 system-ui,sans-serif}
-#stage{position:fixed;inset:0}main{position:fixed;inset:auto 0 0;display:grid;justify-items:center;gap:16px;padding:24px 16px max(24px,env(safe-area-inset-bottom));text-align:center;text-shadow:0 1px 6px #000}
+[hidden],body:not([data-live]) label,body[data-live] header{display:none!important}body{background:radial-gradient(circle at 50% 42%,#2b4a46,#14201f 62%)}#stage{position:fixed;inset:0}
+#watch{position:fixed;inset:0 0 200px;width:100%;height:calc(100% - 200px);touch-action:none;cursor:grab}h1{margin:0;font-size:clamp(24px,6.5vw,34px);line-height:1.15;letter-spacing:-.01em}header p{margin-top:6px;opacity:.75}#say:empty{display:none}main{position:fixed;inset:auto 0 0;display:grid;justify-items:center;gap:16px;padding:24px 16px max(24px,env(safe-area-inset-bottom));text-align:center;text-shadow:0 1px 6px #000}
 p{margin:0}label{display:flex;gap:12px;align-items:center}input{accent-color:#e8622c}button{height:52px;padding:0 28px;border:0;border-radius:26px;background:#f4f1e6;color:#14201f;font:600 16px system-ui;cursor:pointer}output{font-variant-numeric:tabular-nums}
-</style></head><body><div id="stage"></div>
-<main><p id="say" aria-live="polite"></p><label>Wrist <input id="size" type="range" min="14" max="21" step="0.1" value="17"><output id="cm">17 cm</output></label><button id="go">Try it on</button></main>
+</style></head><body><canvas id="watch"></canvas><div id="stage"></div>
+<main><header><h1>See a watch on your wrist</h1><p>It runs in your browser. The camera picture stays on your device.</p></header><p id="say" aria-live="polite"></p><label>Wrist <input id="size" type="range" min="14" max="21" step="0.1" value="17"><output id="cm">17 cm</output></label><button id="go">Try it on</button></main>
 <script type="module" src="/demo/main.ts"></script></body></html>
