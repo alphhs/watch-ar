@@ -1,0 +1,16 @@
+{
+  "name": "wrist-ar",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Put a 3D watch on a wrist, live, in the browser",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 4680 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "postinstall": "node scripts/assets.mjs"
+  },
+  "dependencies": { "@mediapipe/tasks-vision": "^1.5.0", "three": "^0.188.0" },
+  "devDependencies": { "@types/three": "^0.188.0", "typescript": "^7.1.2", "vite": "^8.4.6" }
+}
