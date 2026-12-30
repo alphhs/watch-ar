@@ -1,5 +1,5 @@
 import { Matrix4, Quaternion, Vector3 } from 'three'
-import type { Pose } from './pose'
+import type { Pose } from './pose.js'
 
 /**
  * The picture is shown a moment late, so the watch can be placed knowing what comes next as well as what came before.

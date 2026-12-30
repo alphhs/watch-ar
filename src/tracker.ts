@@ -1,8 +1,8 @@
-import { applyArm, ArmMemory, followArm } from './arm'
-import type { Seen } from './eyes'
-import { Hold } from './hold'
-import { type Pose, WhichHand, WRIST, wristPose } from './pose'
-import { Track } from './smooth'
+import { applyArm, ArmMemory, followArm } from './arm.js'
+import type { Seen } from './eyes.js'
+import { Hold } from './hold.js'
+import { type Pose, WhichHand, WRIST, wristPose } from './pose.js'
+import { Track } from './smooth.js'
 
 /** Turns what was seen in each picture into where the watch sits. Needs no drawing, so it works with any renderer. */
 export class WristTracker {

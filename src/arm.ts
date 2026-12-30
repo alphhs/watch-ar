@@ -1,5 +1,5 @@
 import { Quaternion, Vector3 } from 'three'
-import { BEHIND, widthSeen, type Point, type Pose } from './pose'
+import { BEHIND, widthSeen, type Point, type Pose } from './pose.js'
 
 /** radians in the picture, metres from the wrist point to the arm's centre line, measured width against expected */
 export type ArmFix = { angle: number; shift: number; ratio: number; /** how well it fits, about 1 when clear */ score?: number; /** how far off the hand's direction it was looked for */ aim?: number; /** the arm's direction in the picture */ heading?: number }
@@ -137,9 +137,8 @@ function along(px: ImageData, hand: Point[], pose: Pose, focal: number, k: numbe
   learn(null); search()
   if (best[0] === -9) { why.text = 'nothing to go by'; return null }
   // once more, knowing the arm's lit and shaded side and what lies beside it
-  const first = best.slice(); learn(best); search()
+  learn(best); search()
   const score = best[0]; let slope = best[2]
-  if (import.meta.env.DEV) why.map = { like: like.slice(), edge: step.slice(), wide: WIDE, best, dir: [dir.x, dir.y, scale], scores: [first[0]] }
   // Each side is then moved on its own to where skin turns into something else on the lines around the watch.
   const stretch = Math.sqrt(1 + slope * slope)
   const settle = (s: number) => {
@@ -164,7 +163,6 @@ function along(px: ImageData, hand: Point[], pose: Pose, focal: number, k: numbe
   const ends = [settle(1), settle(-1)], [right, left] = ends.map(e => e?.[0] ?? 0)
   const lean = ends[0] && ends[1] ? Math.max(-0.2, Math.min(0.2, (ends[0][1] - ends[1][1]) / 2)) * stretch : 0 // both edges turning the same way: the arm itself does
   const half = best[3] + (right + left) / 2, at = best[1] + (right - left) / 2 * stretch - lean * BEHIND; slope += lean
-  if (import.meta.env.DEV) { why.ends = ends.map(e => [e?.[0] ?? null]); why.raw = 2 * half / expected }
   why.text = `score ${score.toFixed(2)} at ${(at * 1000).toFixed(0)} slope ${slope.toFixed(2)} width ${(half * 2000).toFixed(0)} of ${(expected * 1000).toFixed(0)}`
   why.widthPx = 2 * half * scale; why.expected = expected * k
   for (let r = 0; r < ROWS; r += 2) {

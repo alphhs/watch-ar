@@ -1,4 +1,4 @@
-import type { Point } from './pose'
+import type { Point } from './pose.js'
 
 /**
  * The hand finder now and then loses a hand that has hardly moved, a fist seen from above most of all.

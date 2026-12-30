@@ -1,5 +1,6 @@
-// Finds the hand on a thread of its own, so the camera picture never waits for it. A classic script: MediaPipe's loader does not run in a module worker.
-self.exports = {}; importScripts('./wasm/vision.js')
+/** The hand finder's own thread, kept as text so that whoever installs the package has no file to copy. */
+export const WORKER = `// Finds the hand on a thread of its own, so the camera picture never waits for it. A classic script: MediaPipe's loader does not run in a module worker.
+self.exports = {}
 const PAD = 1.7, wide = new OffscreenCanvas(1, 1), wideCtx = wide.getContext('2d')
 let hands, delay = 0, padded = false, work, ctx, stamp = 0
 /** MediaPipe misses hands that fill the picture, so when nothing is found the next picture is shown to it smaller, inside a grey border. */
@@ -17,6 +18,8 @@ function look(w, h) {
 self.onmessage = async ({ data }) => {
   try {
     if (data.options) {
+      const lib = await fetch(data.vision); if (!lib.ok) throw new Error('MediaPipe did not load: ' + lib.status)
+      importScripts(URL.createObjectURL(new Blob([await lib.text()], { type: 'text/javascript' }))) // CDNs serve this .cjs with a type that browsers refuse to run
       const { HandLandmarker, FilesetResolver } = self.exports, files = await FilesetResolver.forVisionTasks(data.wasm); delay = data.delay ?? 0
       hands = await HandLandmarker.createFromOptions(files, data.options)
       new OffscreenCanvas(1, 1); return postMessage({ ready: true })
@@ -29,3 +32,4 @@ self.onmessage = async ({ data }) => {
     postMessage({ seen: { landmarks: r.landmarks, world: r.worldLandmarks, hands: r.handedness, px, w, h } }, [px])
   } catch (e) { postMessage({ error: String(e?.message ?? e) }) }
 }
+`

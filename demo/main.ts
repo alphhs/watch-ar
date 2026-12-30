@@ -14,7 +14,7 @@ go.onclick = async () => {
     const clip = import.meta.env.DEV && new URLSearchParams(location.search).get('clip'); let video: HTMLVideoElement | undefined // ?clip=name.mp4 plays clips/name.mp4 instead of the camera
     if (clip) { video = Object.assign(document.createElement('video'), { src: `/clips/${clip}`, muted: true, loop: true, playsInline: true }); await video.play() }
     const watch = plainWatch()
-    running = await tryOn({ into: $('stage'), watch, wrist: Number(size.value), assets: import.meta.env.BASE_URL, video, onStatus: s => { say.textContent = TEXT[s] }, onError: e => { say.textContent = e.message } })
+    running = await tryOn({ into: $('stage'), watch, wrist: Number(size.value), video, onStatus: s => { say.textContent = TEXT[s] }, onError: e => { say.textContent = e.message } })
     clock = window.setInterval(watch.tick, 1000); wearing(true)
   } catch (e) { say.textContent = `The camera did not start: ${(e as Error).message}` }
   go.disabled = false

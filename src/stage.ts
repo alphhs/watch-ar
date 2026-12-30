@@ -1,6 +1,6 @@
 import * as T from 'three'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
-import { type Pose, WRIST } from './pose'
+import { type Pose, WRIST } from './pose.js'
 
 /**
  * What gets worn. Metres; x towards the crown (along the arm), y out of the dial, z towards 6 o'clock.
